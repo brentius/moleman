@@ -12,6 +12,25 @@ This project aims to build an open-source scanning tunneling microscope, from th
 | `sim/` | Models and simulations of the mechanics, electronics, and feedback loop |
 | `BOTS/` | Agent-maintained local planning notes, excluded from Git |
 
+## Getting started
+
+Tools used so far:
+
+| Tool | Used for |
+| --- | --- |
+| Git | Version control |
+| [KiCad 10](https://www.kicad.org/) | `pcb/stm_tia/` schematic and board (project-local footprints in `stm_tia.pretty/`) |
+| Python 3.12+ (standard library only) | `python cad/assembly.py` regenerates the interactive 3D envelope view at `BOTS/DESIGN/stm-3d.html` |
+| [Claude Code](https://claude.com/claude-code) (optional) | Agent workflow; `.claude/settings.json` enables the Superpowers plugin, which Claude Code offers to install on first run |
+
+```sh
+git clone https://github.com/brentius/moleman.git STM
+cd STM
+python cad/assembly.py
+```
+
+`BOTS/` (design log, plans and notes) is deliberately not tracked. Copy it in from a local bundle or another checkout to keep the planning history; the scripts recreate the folder if it is missing.
+
 ## Licenses
 
-Original software, firmware, and simulation code use [GPL-3.0-only](GPL-3.0-only.txt). Original mechanical designs, schematics, board layouts, and documentation use [CC BY-SA 4.0](CC-BY-SA-4.0.txt). Third-party materials retain their respective licenses.
+Original software, firmware, and simulation code use [GPL-3.0-only](LICENSE-GPL-3.0-only.txt). Original mechanical designs, schematics, board layouts, and documentation use [CC BY-SA 4.0](LICENSE-CC-BY-SA-4.0.txt). Third-party materials retain their respective licenses.

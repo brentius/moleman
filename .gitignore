@@ -1,5 +1,9 @@
-# Local planning and working notes
+# Local planning and working notes (carried between machines separately; see README)
 /BOTS/
+
+# Claude Code: share project settings, keep personal/local state out
+/.claude/*
+!/.claude/settings.json
 
 # Workstation and tool caches
 .DS_Store
@@ -8,8 +12,13 @@ __pycache__/
 .pytest_cache/
 .venv/
 .pio/
+
+# KiCad per-user state, backups and local history
 *.kicad_prl
 *.kicad_pcb-bak
 *.kicad_sch-bak
 *-backups/
-/.claude/
+.history/
+fp-info-cache
+*.lck
+~*.lck

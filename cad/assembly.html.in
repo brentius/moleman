@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>STM assembly</title><style>
+body{margin:0;color:var(--foreground,#203747);font:15px system-ui}button{font:inherit;padding:6px 10px;background:transparent;color:inherit;border:1px solid #85939c;border-radius:5px;cursor:pointer}button[aria-pressed=true]{background:#246c69;color:white}nav{display:flex;gap:5px;flex-wrap:wrap}canvas{display:block;width:100%;height:390px;touch-action:none;cursor:grab}p{line-height:1.45;margin:.4em 0}.hint{font-size:13px;color:var(--muted-foreground,#687782)}</style>
+<nav aria-label="Assembly views"><button>Assembly</button><button>Isolation stack</button><button>Scan head</button><button>Preamp side</button><button>Controller interior</button></nav><canvas aria-label="Rotatable 3D STM assembly. Use arrow keys to rotate and plus or minus to zoom." tabindex="0"></canvas><p id="description"></p><p class="hint">Drag to rotate · scroll to zoom · select a view to reset</p>
+<script>
+const parts=/*ASSEMBLY*/;
+const descriptions=["220 x 220 x 240 mm frame. Four corner springs carry the steel-disc stack and scanner. The controller sits alongside, connected by the green flexible harness.","Exploded stack: 160 mm aluminium cradle, three 127 mm diameter steel discs and three FKM pads under each disc. The parked scan head sits on top.","Cover removed, sled parked. 12 x 40 x 38 mm scanner block on a 50 x 50 mm base. The ~24 mm piezo disc (gold) is glued between two 30/17 mm washers (outlined); an insulating tube standoff and IC-socket pin hold the orange Pt tip. The raised teal cassette faces the tip across the 6 mm service gap.","Rear view, cover removed. The 32 x 12 mm TIA board (green, SOIC-8 op-amp) is screwed flat across the 17 mm bore with 4 x M2, ground side to the block, under a 36 x 20 x 4.5 mm metal cap. The tip lead (orange) leaves the rear washer groove and wraps round the block side to the board's end pad. Its output crosses the suspension in the harness.","Controller cutaway, head side to the right. Rectangular main board with three zones: light green readout (receiver, filter, ADC) furthest from the supply, red drive (DACs, electrodes, bias, coarse), blue MCU and USB. Ochre: PSU board stacked 11 mm above the MCU zone."];
+const canvas=document.querySelector("canvas"), ctx=canvas.getContext("2d"), buttons=[...document.querySelectorAll("button")];
+let mode=0,az,el,zoom,drag;
+function reset(i){mode=i;az=i===3?-2.55:i===2?0.78:-1.24;el=i===4?0.80:i>=2?.40:.34;zoom=1;buttons.forEach((b,j)=>b.setAttribute("aria-pressed",i===j));description.textContent=descriptions[i];draw()}
+function draw(){
+ const w=canvas.clientWidth,h=390,dpr=devicePixelRatio||1;canvas.width=w*dpr;canvas.height=h*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);const queue=[];
+ const focus=mode===4?[-195,0,8]:mode>=2?[-5,0,126]:mode===1?[0,0,137]:[-65,0,119],s=Math.min(w/(mode===4?210:mode>=2?75:mode===1?245:500),h/(mode===4?210:mode>=2?62:mode===1?265:340))*zoom;
+ function project(p){let [x,y,z]=p.map((v,i)=>v-focus[i]);let near=x*Math.cos(az)+y*Math.sin(az);return [w/2+(-x*Math.sin(az)+y*Math.cos(az))*s,h/2-(z*Math.cos(el)-near*Math.sin(el))*s,near*Math.cos(el)+z*Math.sin(el)]}
+ let depthOffset=0; function emit(points,color,shade=1,line=false){const q=points.map(project);queue.push([depthOffset+q.reduce((a,p)=>a+p[2],0)/q.length,q,color,shade,line])}
+ for(const [type,name,pos,size,col,g] of parts){
+ if(mode===4&&!["Tray","Boards"].includes(g))continue;
+ if((mode===2||mode===3)&&g!=="Head")continue;
+ if(mode===0&&g==="Boards")continue;if(mode===1&&!["Cradle","Plate 1","Plate 2","Plate 3","Head"].includes(g))continue;
+ if(mode===3&&name==="Preamp cover")continue;
+ depthOffset = mode===4 && el>0 ? (name==="Enclosure floor"?-1000:g==="Boards"?1000+pos[2]*100:0) : mode===3&&name.startsWith("TIA") ? 1000+(name.includes("IC")?1:0) : mode===2&&/tip|Tube|pin/i.test(name) ? 1000 : 0;
+ let dz=mode===1?({"Plate 1":17,"Plate 2":37,"Plate 3":57,Head:79}[g]||0):0;
+ if(type==="line"){for(let i=1;i<pos.length;i++)emit([pos[i-1],pos[i]].map(([x,y,z])=>[x,y,z+dz]),col,1,true);continue}
+ const [x,y,Z]=pos,z=Z+dz;
+ if(type==="box"){const [a,b,c]=size.map(v=>v/2);let v=[];for(const k of [-c,c])for(const j of [-b,b])for(const i of [-a,a])v.push([x+i,y+j,z+k]);[[[0,1,3,2],.64],[[4,5,7,6],1],[[0,1,5,4],.78],[[2,3,7,6],.84],[[0,2,6,4],.70],[[1,3,7,5],.90]].forEach(([f,l])=>emit(f.map(i=>v[i]),col,l))}
+
+ else if(type==="cylinder" || type==="disc"){
+   const radius=size[0]/2, half=size[1]/2;
+   const rim=(offset)=>Array.from({length:48},(_,i)=>{
+     const angle=2*Math.PI*i/48, u=radius*Math.cos(angle), v=radius*Math.sin(angle);
+     return type==="disc"?[x+offset,y+u,z+v]:[x+u,y+v,z+offset];
+   });
+   const low=rim(-half), high=rim(half);
+   emit(low,col,.70);emit(high,col,1);
+   for(let i=0;i<high.length;i++){
+     const j=(i+1)%high.length;
+     emit([low[i],low[j],high[j],high[i]],col,.75);
+   }
+ }
+ }
+ queue.sort((a,b)=>a[0]-b[0]);for(const [,points,color,shade,line] of queue){ctx.beginPath();points.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y));if(!line){ctx.closePath();ctx.fillStyle=color;ctx.fill();ctx.fillStyle="rgba(0,0,0,"+(1-shade)+")";ctx.fill()}ctx.strokeStyle=line?color:"rgba(56,70,78,.24)";ctx.lineWidth=line?1.6:.45;ctx.stroke()}
+}
+buttons.forEach((b,i)=>b.onclick=()=>reset(i));canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY];canvas.setPointerCapture(e.pointerId)};canvas.onpointermove=e=>{if(drag){az-=(e.clientX-drag[0])*.012;el=Math.max(-1.35,Math.min(1.35,el+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];draw()}};canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
+function scale(f){zoom=Math.max(.4,Math.min(4,zoom*f));draw()}canvas.onwheel=e=>{e.preventDefault();scale(e.deltaY<0?1.1:1/1.1)};canvas.onkeydown=e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","-"].includes(e.key))return;e.preventDefault();if(e.key==="ArrowLeft")az-=.12;if(e.key==="ArrowRight")az+=.12;if(e.key==="ArrowUp")el=Math.min(1.35,el+.1);if(e.key==="ArrowDown")el=Math.max(-1.35,el-.1);if(e.key==="+")scale(1.1);if(e.key==="-")scale(1/1.1);draw()};window.onresize=draw;reset(4);
+</script></html>

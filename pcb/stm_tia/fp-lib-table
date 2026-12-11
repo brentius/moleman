@@ -1,0 +1,4 @@
+(fp_lib_table
+	(version 7)
+	(lib (name "stm_tia")(type "KiCad")(uri "${KIPRJMOD}/stm_tia.pretty")(options "")(descr "STM TIA board project footprints"))
+)

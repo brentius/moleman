@@ -8,6 +8,10 @@ For subsystem work or specialist delegation, read BOTS/AGENTS/README.md and COMM
 
 Keep persistent role guidance in BOTS/AGENTS/ and changing plans, status and decisions in BOTS/PLANS/. Both BOTS folders are locally ignored by Git; verify their availability in other checkouts. During parallel work, the main agent owns updates to STATUS.md unless it assigns that file explicitly.
 
+Store all design documents under the Git-ignored BOTS/ directory, including research summaries, rough layouts, specifications, interface descriptions, and design decisions. Link them from BOTS/PLANS/README.md. Editable CAD models, schematics, board layouts, firmware, and simulation source belong in their subsystem directories.
+
+Maintain BOTS/DESIGN.md as the running design log. After each substantive design change, append a dated entry recording what changed, why, and the evidence or assumptions behind it. Link the relevant drawing or analysis and identify any earlier decision it supersedes.
+
 ## Repository layout
 
 | Path | Contents |
