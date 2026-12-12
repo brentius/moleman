@@ -1,9 +1,7 @@
-# Local planning and working notes (carried between machines separately; see README)
-/BOTS/
-
 # Claude Code: share project settings, keep personal/local state out
 /.claude/*
 !/.claude/settings.json
+!/.claude/skills/
 
 # Workstation and tool caches
 .DS_Store

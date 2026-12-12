@@ -1,0 +1,13 @@
+# Selected compact isolation layout
+
+The current proposal keeps the 45 mm head and sample travel. Replace the granite and square aluminium plates with three steel discs (127 mm diameter × 12.7 mm), three FKM pads per interface, and a 160 × 160 × 4 mm aluminium cradle. Target a 220 × 220 × 240 mm frame of 20 mm profile. This uses 37% of the earlier frame footprint. Separate electronics and connector clearances are extra. The earlier 360 mm model is the comparison baseline.
+
+Berard uses three steel discs of this size with Viton segments, a suspended MDF/aluminium platform, three approximately 610 mm springs, and stationary magnets acting on moving aluminium. He reports roughly 1 Hz horizontal and 2 Hz vertical resonances. He selected the elaborate suspension for his location. [Berard's isolation system](https://dberard.com/home-built-stm/vibration-isolation/)
+
+Four vertical extension springs attach at (+/-70, +/-70) mm, measured from the cradle centre. This gives a 140 mm square anchor pattern with 10 mm from each eye axis to the nearest cradle edges. Upper eye height is 220 mm and loaded lower eye height is 60 mm. The two crossbars are centred at y = +/-70 mm.
+
+The estimated moving mass is 4.57 kg, including the 0.50 kg head and fittings allowance. For a centred load each spring carries mg/4 = 11.21 N at 160 mm eye-to-eye. Keeping the 2.00 Hz vertical target requires a tangent rate k = m(2 pi f)^2/4 = 180.4 N/m (0.1804 N/mm) per spring, total 721.7 N/m. Specify both installed force and rate. For illustration, an extension spring with 2 N initial tension would need about 51 mm extension and a 109 mm free eye length. Actual free length depends on the selected spring's measured initial tension.
+
+Use matched springs and independently adjustable upper eyes. With the weighed assembly centred, equalise the four corner loads with the cradle level. Four supports can look level while one diagonal takes excess load. Check small-amplitude vertical ring-down with the harness attached, identify rocking separately, and rescale the target rate with measured moving mass. Anchor adjustment sets height and load balance; rate selection sets the vertical mode. Damping ratio and actual resonances await measurement.
+
+Allow 3 mm loaded pad height per layer, giving 47.1 mm overall for three discs and three pad layers. Centre the head and leave the top open for the existing 6 mm carriage retraction and tool access. Allow for fixed magnet brackets facing the aluminium cradle, with adjustable non-contact gaps. Confirm packaged springs, magnet clearances, rocking clearance and the resulting vibration spectrum before releasing dimensions.

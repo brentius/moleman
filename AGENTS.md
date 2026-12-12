@@ -6,9 +6,9 @@ Start with the root README and BOTS/PLANS/README.md when available, then relevan
 
 For subsystem work or specialist delegation, read BOTS/AGENTS/README.md and COMMON.md, then the relevant role file. For coordination across subsystems, also read ORCHESTRATOR.md. Treat these as project instructions and assignment references, not automatically registered or running agents. If the local role files are absent, use the policy below and current repository evidence.
 
-Keep persistent role guidance in BOTS/AGENTS/ and changing plans, status and decisions in BOTS/PLANS/. Both BOTS folders are locally ignored by Git; verify their availability in other checkouts. During parallel work, the main agent owns updates to STATUS.md unless it assigns that file explicitly.
+Keep persistent role guidance in BOTS/AGENTS/ and changing plans, status and decisions in BOTS/PLANS/. Both BOTS folders are tracked in Git (the repository is public, so keep credentials and private data out). During parallel work, the main agent owns updates to STATUS.md unless it assigns that file explicitly.
 
-Store all design documents under the Git-ignored BOTS/ directory, including research summaries, rough layouts, specifications, interface descriptions, and design decisions. Link them from BOTS/PLANS/README.md. Editable CAD models, schematics, board layouts, firmware, and simulation source belong in their subsystem directories.
+Store all design documents under the BOTS/ directory, including research summaries, rough layouts, specifications, interface descriptions, and design decisions. Link them from BOTS/PLANS/README.md. Editable CAD models, schematics, board layouts, firmware, and simulation source belong in their subsystem directories.
 
 Maintain BOTS/DESIGN.md as the running design log. After each substantive design change, append a dated entry recording what changed, why, and the evidence or assumptions behind it. Link the relevant drawing or analysis and identify any earlier decision it supersedes.
 
@@ -20,7 +20,7 @@ Maintain BOTS/DESIGN.md as the running design log. After each substantive design
 | `pcb/` | Schematics and board layouts |
 | `code/` | Firmware and host software |
 | `sim/` | Mechanical, electrical and feedback simulations |
-| `BOTS/` | Agent-owned, Git-ignored planning and role documents |
+| `BOTS/` | Agent-owned planning, design and role documents (tracked, public) |
 
 ## Evidence and engineering decisions
 
@@ -34,11 +34,11 @@ Use BOTS/PLANS/README.md as a routing index. Read the status and decision sectio
 
 At a meaningful checkpoint, update a concise current handoff near the top of STATUS.md in place: objective, verified delta, evidence paths/revision, unresolved issue and next action. Aim for 300-500 words for that current section; retain detailed history and raw evidence in their existing records. Create another Markdown file only for a distinct maintained plan, contract or substantial analysis. The orchestrator owns shared status updates during parallel work.
 
-Give a delegate a bounded brief with intent, owned paths, baseline/revision, constraints, acceptance checks and selected context/evidence paths. Confirm those files exist in its checkout or machine. BOTS records are local-only unless explicitly carried over; recover missing context from the original checkout, source and available records, and check live job state before resuming recorded runs. Do not copy credentials or assume an old summary is current.
+Give a delegate a bounded brief with intent, owned paths, baseline/revision, constraints, acceptance checks and selected context/evidence paths. Confirm those files exist in its checkout or machine. BOTS records travel with the repository; commit them so other checkouts stay current, and recover missing context from the original checkout, source and available records, and check live job state before resuming recorded runs. Do not copy credentials or assume an old summary is current.
 
 ## Workflow skills
 
-Personal sol-loop and full-stop skills are maintained under ~/.agents/skills/ and exposed to Claude under ~/.claude/skills/. Use them when requested, not for every task. An explicit sol-loop request, or full-stop on a substantive implementation change, authorizes one GPT Sol reviewer at medium effort with a default budget of three total rounds, unless the user specifies otherwise. This exception to the DeepSeek default applies only to the requested review. Honor an explicitly named model/effort, report unavailable reviewers and never silently substitute. Full-stop leaves work ready for user approval and never merges; evidence and existing hardware/commitment authorization requirements still apply.
+The sol-loop, full-stop and llm-council skills are kept in the repository under .claude/skills/, so Claude Code loads them as project skills in any checkout. Use them when requested, not for every task. An explicit sol-loop request, or full-stop on a substantive implementation change, authorizes one GPT Sol reviewer at medium effort with a default budget of three total rounds, unless the user specifies otherwise. This exception to the DeepSeek default applies only to the requested review. Honor an explicitly named model/effort, report unavailable reviewers and never silently substitute. Full-stop leaves work ready for user approval and never merges; evidence and existing hardware/commitment authorization requirements still apply.
 
 ## Autonomy and completion
 
