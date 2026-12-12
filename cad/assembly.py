@@ -113,4 +113,4 @@ line("Compliant harness", [[-130,12,66],[-115,16,65],[-100,20,38],
 template=Path(__file__).with_suffix(".html.in").read_text(encoding="utf-8")
 output=root/"BOTS/DESIGN/stm-3d.html"
 output.parent.mkdir(parents=True,exist_ok=True)
-output.write_text(template.replace("/*ASSEMBLY*/",json.dumps(parts)),encoding="utf-8")
+output.write_text(template.replace("/*ASSEMBLY*/",json.dumps(parts)),encoding="utf-8",newline="\n")
