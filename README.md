@@ -20,7 +20,7 @@ Tools used so far:
 | --- | --- |
 | Git | Version control |
 | [KiCad 10](https://www.kicad.org/) | `pcb/stm_tia/` schematic and board (project-local footprints in `stm_tia.pretty/`) |
-| Python 3.12+ (standard library only) | `python cad/assembly.py` regenerates the interactive 3D envelope view at `BOTS/DESIGN/stm-3d.html` |
+| Python 3.15+ (standard library only) | `python cad/assembly.py` regenerates the interactive 3D envelope view at `BOTS/DESIGN/stm-3d.html` |
 | [Claude Code](https://claude.com/claude-code) (optional) | Agent workflow; project skills in `.claude/skills/`, and `.claude/settings.json` enables the Superpowers plugin, which Claude Code offers to install on first run |
 
 ```sh
